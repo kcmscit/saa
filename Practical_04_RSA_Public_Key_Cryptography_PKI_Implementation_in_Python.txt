@@ -1,0 +1,110 @@
+========================================================
+  M.Sc (I.T) Sem-II | Security Assessment Architecture
+  Practical No. 4
+  AIM: Write a Python Code to Implement Public-Key Cryptography (PKI)
+       using RSA Algorithm
+========================================================
+
+ABOUT THIS PRACTICAL:
+RSA (Rivest–Shamir–Adleman) is one of the most widely used asymmetric
+(Public-Key) cryptography algorithms. In PKI (Public Key Infrastructure),
+a key pair is generated — a PUBLIC KEY (shared openly) and a PRIVATE KEY
+(kept secret). Data encrypted with the public key can only be decrypted
+with the private key, and vice versa.
+
+This practical demonstrates RSA key pair generation, encryption of a
+message using the public key, and decryption using the private key — all
+in Python using the PyCryptodome library.
+
+--------------------------------------------------------
+PREREQUISITES:
+  - Python installed on your system (Python 3.x recommended).
+  - Google Colab or a local Python environment.
+  - Internet connection (to install libraries).
+--------------------------------------------------------
+
+STEP 1: Set Up the Environment — Install PyCryptodome Library
+  - Open Google Colab at https://colab.research.google.com
+    OR open a terminal/CMD on your local system.
+  - Run the following pip command to install the required library:
+      pip install pycryptodome
+  - Wait for the installation to complete successfully.
+  - PyCryptodome provides cryptographic primitives including RSA, AES, etc.
+
+STEP 2: Write the RSA Implementation Code
+  - Create a new Python file (e.g., rsa_demo.py) or a new Colab notebook cell.
+  - Type or paste the following complete Python code:
+
+------ CODE START ------
+
+from Crypto.PublicKey import RSA
+from Crypto import Random
+from Crypto.Cipher import PKCS1_v1_5
+import binascii
+
+# Step A: Random number generator (used as entropy source for RSA)
+random_generator = Random.new().read
+
+# Step B: Generate RSA Key Pair (2048-bit key size for strong security)
+key = RSA.generate(2048, random_generator)
+
+# Step C: Display the generated Public and Private Keys
+print("PUBLIC KEY:\n", key.publickey().export_key())
+print("\nPRIVATE KEY:\n", key.export_key())
+
+# Step D: Define the message to be encrypted
+message = b"Lavesh Burla"   # Message must be in bytes (b"...")
+print("\nORIGINAL MESSAGE:", message)
+
+# Step E: Encrypt the message using the PUBLIC KEY
+cipher_encrypt = PKCS1_v1_5.new(key.publickey())
+encrypted_message = cipher_encrypt.encrypt(message)
+print("ENCRYPTED MESSAGE:", binascii.hexlify(encrypted_message))
+
+# Step F: Decrypt the message using the PRIVATE KEY
+cipher_decrypt = PKCS1_v1_5.new(key)
+decrypted_message = cipher_decrypt.decrypt(encrypted_message, None)
+print("DECRYPTED MESSAGE:", decrypted_message)
+
+------ CODE END ------
+
+STEP 3: Run the Code and Observe the Output
+  - In Google Colab: Click the "Play" button on the code cell.
+  - In local terminal: Run:
+      python rsa_demo.py
+  - Expected Output:
+      PUBLIC KEY:   -----BEGIN PUBLIC KEY----- ... (long base64 key)
+      PRIVATE KEY:  -----BEGIN RSA PRIVATE KEY----- ... (long base64 key)
+      ORIGINAL MESSAGE: b'Lavesh Burla'
+      ENCRYPTED MESSAGE: <long hexadecimal string>
+      DECRYPTED MESSAGE: b'Lavesh Burla'
+
+STEP 4: Understand the Code Flow
+  a) RSA.generate(2048, random_generator)
+     → Creates a 2048-bit RSA key pair. Larger bit size = more secure.
+  b) key.publickey().export_key()
+     → Extracts and displays the public key in PEM format.
+  c) key.export_key()
+     → Extracts and displays the private key in PEM format.
+  d) PKCS1_v1_5.new(key.publickey()).encrypt(message)
+     → Encrypts the message using RSA PKCS#1 v1.5 padding with public key.
+  e) PKCS1_v1_5.new(key).decrypt(encrypted_message, None)
+     → Decrypts using the private key. The second argument (None) is
+       the sentinel value returned if decryption fails.
+  f) binascii.hexlify(encrypted_message)
+     → Converts the encrypted bytes to a readable hexadecimal string.
+
+STEP 5: Change the Message and Verify
+  - Replace "Lavesh Burla" with your own name or any text.
+  - Re-run the code and observe that:
+      - The encrypted output changes every run (due to random padding).
+      - The decrypted message always matches the original input.
+
+--------------------------------------------------------
+KEY CONCEPTS:
+  - RSA uses mathematical properties of large prime numbers for security.
+  - Public Key  → Used to ENCRYPT data (can be shared with anyone).
+  - Private Key → Used to DECRYPT data (must be kept secret).
+  - 2048-bit key is the current industry minimum for secure communications.
+  - PKCS1_v1_5 is a standard padding scheme for RSA encryption.
+========================================================

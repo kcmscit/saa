@@ -1,0 +1,82 @@
+========================================================
+  M.Sc (I.T) Sem-II | Security Assessment Architecture
+  Practical No. 2
+  AIM: Capture and Perform Statistical Analysis using Wireshark
+       (IO Graph, Follow Graph, Conversation, Endpoints)
+========================================================
+
+ABOUT THIS PRACTICAL:
+This practical focuses on using Wireshark's built-in statistical tools to
+analyze captured network traffic. You will learn to interpret traffic patterns,
+data flow between hosts, and endpoint communication using four key Wireshark
+statistics features: IO Graph, Follow Graph, Conversation, and Endpoints.
+
+--------------------------------------------------------
+PREREQUISITES:
+  - Wireshark installed (Windows or Kali Linux).
+  - Telnet Client enabled on Windows (refer to Practical No. 1 if needed).
+--------------------------------------------------------
+
+STEP 1: Generate Network Traffic using Telnet
+  - Open Command Prompt (CMD).
+  - Type the following and press Enter:
+      telnet telehack.com
+  - Once connected, interact with the server (type any commands).
+  - This generates live network traffic that Wireshark will capture.
+  - Simultaneously, start capturing in Wireshark on your active interface.
+
+--------------------------------------------------------
+PART A: IO GRAPH (Input/Output Graph)
+--------------------------------------------------------
+
+STEP 2: View the IO Graph
+  - In Wireshark, click on the "Statistics" menu at the top.
+  - Select "I/O Graph" from the dropdown.
+  - A graph window will open showing the rate of packets/bytes over time.
+  - Observe the peaks and dips — they represent bursts of network activity.
+  - This helps identify high-traffic periods and potential anomalies.
+
+--------------------------------------------------------
+PART B: FOLLOW GRAPH (Flow Graph)
+--------------------------------------------------------
+
+STEP 3: View the Flow/Follow Graph
+  - In Wireshark, click on "Statistics".
+  - Select "Flow Graph" (may appear as "Follow Graph" in some versions).
+  - This visual diagram shows the sequence of packets exchanged between
+    the client and server, with timestamps and data direction arrows.
+  - It helps you understand the exact communication flow step-by-step.
+
+--------------------------------------------------------
+PART C: CONVERSATION ANALYSIS
+--------------------------------------------------------
+
+STEP 4: View the Conversation Statistics
+  - In Wireshark, click on "Statistics".
+  - Select "Conversations".
+  - A window opens listing all conversations (pairs of hosts communicating).
+  - You can filter by Ethernet, IPv4, IPv6, TCP, UDP tabs.
+  - Observe the packet counts, bytes transferred, and duration for each
+    conversation between client and server.
+  - This helps track which hosts are communicating and how much data is exchanged.
+
+--------------------------------------------------------
+PART D: ENDPOINTS ANALYSIS
+--------------------------------------------------------
+
+STEP 5: View the Endpoints Statistics
+  - In Wireshark, click on "Statistics".
+  - Select "Endpoints".
+  - A window opens showing all unique endpoints (devices/IPs) in the capture.
+  - Click the "Map" button or "Colorize" option if available to visually
+    highlight the communication between the client and server.
+  - This helps identify all active participants in the network traffic.
+
+--------------------------------------------------------
+KEY OBSERVATIONS:
+  - IO Graph shows traffic volume over time — useful for spotting DDoS spikes.
+  - Follow/Flow Graph shows the step-by-step packet exchange sequence.
+  - Conversation view reveals which hosts are talking to each other.
+  - Endpoints view shows all devices active in the captured traffic.
+  - These tools together form a powerful network security analysis toolkit.
+========================================================

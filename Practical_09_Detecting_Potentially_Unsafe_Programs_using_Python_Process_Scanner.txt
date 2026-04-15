@@ -1,0 +1,134 @@
+========================================================
+  M.Sc (I.T) Sem-II | Security Assessment Architecture
+  Practical No. 9
+  AIM: Detecting Potentially Unsafe Programs Running on a System
+       using Python (Process Scanner)
+========================================================
+
+ABOUT THIS PRACTICAL:
+Running processes on a system can sometimes include malicious or unauthorized
+programs like keyloggers, spyware, hacking tools, or unauthorized automation
+scripts. This practical demonstrates how to write a Python script that scans
+all currently running processes on a system and flags any that match a list
+of suspicious keywords — simulating a basic endpoint security scanner.
+
+--------------------------------------------------------
+PREREQUISITES:
+  - Python 3 installed on a Windows or Linux system.
+  - psutil library (a cross-platform library for system monitoring).
+  - A Python IDE (VS Code, IDLE, PyCharm, Jupyter, or Google Colab).
+--------------------------------------------------------
+
+STEP 1: Install the Required Library (psutil)
+  - Open CMD (Windows) or Terminal (Linux/Mac).
+  - Run the following command:
+      pip install psutil
+  - Wait for the installation to complete.
+  - psutil provides functions to retrieve information on running processes,
+    system utilization (CPU, memory, disk, network), and more.
+
+STEP 2: Write the Process Scanner Code
+  - Open your Python IDE.
+  - Create a new file named: process_scanner.py
+  - Type or paste the following code:
+
+------ CODE START ------
+
+import psutil
+
+# Define a list of suspicious keywords to scan for in process names
+SUSPICIOUS_KEYWORDS = ["keylog", "spy", "hack", "python", "uipath"]
+
+def scan_processes():
+    print("Scanning running processes...\n")
+    
+    for proc in psutil.process_iter(['pid', 'name']):
+        try:
+            name = proc.info['name'].lower()   # Convert to lowercase for case-insensitive matching
+            print(name)   # Print all running process names
+            
+            for keyword in SUSPICIOUS_KEYWORDS:
+                if keyword in name:
+                    print(f"[Suspicious] PID {proc.info['pid']} - {proc.info['name']}")
+        
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            pass   # Skip processes that have ended or can't be accessed
+
+if __name__ == "__main__":
+    scan_processes()
+
+------ CODE END ------
+
+STEP 3: Understand the Code
+  a) psutil.process_iter(['pid', 'name'])
+     → Iterates over all currently running processes and retrieves
+       their Process ID (PID) and name.
+  
+  b) proc.info['name'].lower()
+     → Gets the process name and converts to lowercase for
+       case-insensitive keyword matching.
+  
+  c) SUSPICIOUS_KEYWORDS list
+     → Contains keywords that indicate potentially unsafe programs.
+       You can customize this list to add/remove keywords as needed.
+       Examples:
+         - "keylog" → catches keylogger-related processes
+         - "spy"    → catches spyware-named processes
+         - "hack"   → catches tools with "hack" in the name
+         - "python" → catches any Python script running (for demonstration)
+         - "uipath" → catches automation bot activity
+  
+  d) psutil.NoSuchProcess / AccessDenied exceptions
+     → Some processes might terminate during iteration (NoSuchProcess)
+       or may not be accessible due to OS permissions (AccessDenied).
+       These are safely skipped with the except block.
+
+STEP 4: Run the Code and Observe the Output
+  - In CMD or terminal, navigate to the folder where process_scanner.py is saved.
+  - Run:
+      python process_scanner.py
+  - Expected Output:
+      Scanning running processes...
+      
+      system
+      svchost.exe
+      explorer.exe
+      chrome.exe
+      python.exe
+      [Suspicious] PID 1234 - python.exe
+      ...
+  - All running processes will be printed.
+  - Processes matching any of the SUSPICIOUS_KEYWORDS will be flagged
+    with a "[Suspicious]" label along with their PID.
+
+STEP 5: Customize and Extend the Scanner
+  - Add more keywords to SUSPICIOUS_KEYWORDS as needed:
+      SUSPICIOUS_KEYWORDS = ["keylog", "spy", "hack", "python", "uipath",
+                             "rat", "miner", "bot", "crack", "inject"]
+  
+  - To log flagged processes to a file, add the following inside the
+    flagging block:
+      with open("suspicious_log.txt", "a") as f:
+          f.write(f"[Suspicious] PID {proc.info['pid']} - {proc.info['name']}\n")
+  
+  - To run the scanner continuously (every 30 seconds):
+      import time
+      while True:
+          scan_processes()
+          time.sleep(30)
+
+--------------------------------------------------------
+KEY OBSERVATIONS AND SECURITY IMPLICATIONS:
+  - Many malicious programs disguise their process names to avoid detection
+    (e.g., naming themselves "svchost.exe" or "explorer.exe").
+  - Keyword-based scanning is a basic technique — enterprise AV tools use
+    heuristics, behavior analysis, and signature databases.
+  - This script demonstrates the concept behind:
+      * Endpoint Detection and Response (EDR) tools.
+      * Security Information and Event Management (SIEM) systems.
+  - Defense measures:
+      * Regularly scan running processes for unauthorized programs.
+      * Use reputable antivirus/anti-malware software.
+      * Monitor process creation events using Windows Event Logs.
+      * Apply application whitelisting — only allow approved programs to run.
+========================================================

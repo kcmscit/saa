@@ -1,0 +1,137 @@
+========================================================
+  M.Sc (I.T) Sem-II | Security Assessment Architecture
+  Practical No. 8
+  AIM: Perform an SQL Injection Attack using Kali Linux in a Database
+       (using DVWA - Damn Vulnerable Web Application)
+========================================================
+
+ABOUT THIS PRACTICAL:
+SQL Injection (SQLi) is one of the most common and dangerous web application
+vulnerabilities. It allows attackers to manipulate database queries by injecting
+malicious SQL code through user input fields. This practical uses DVWA
+(Damn Vulnerable Web Application) — a deliberately vulnerable PHP/MySQL web
+application — to safely demonstrate and practice SQL injection in a controlled
+environment.
+
+WARNING: SQL Injection attacks on real websites without authorization is illegal.
+DVWA is designed specifically for learning and practicing in a safe environment.
+
+--------------------------------------------------------
+PREREQUISITES:
+  - Kali Linux installed and running.
+  - Internet connection (for cloning DVWA from GitHub).
+  - Root/sudo access.
+  - Apache2, MariaDB (MySQL), and PHP to be installed and configured.
+--------------------------------------------------------
+
+STEP 1: Open Kali Linux Terminal and Update the System
+  - Open a root terminal in Kali Linux.
+  - It is good practice to update packages first:
+      sudo apt update
+
+STEP 2: Start Apache and MariaDB Services
+  - Run the following commands one by one:
+      sudo service apache2 start
+      sudo service mariadb start
+  - Then enable them to start on boot:
+      sudo systemctl enable apache2
+      sudo systemctl enable mariadb
+  - Verify both services are running.
+
+STEP 3: Clone DVWA from GitHub into the Web Server Directory
+  - Navigate to the Apache web root directory:
+      cd /var/www/html
+  - Clone the DVWA repository using git:
+      sudo git clone https://github.com/digininja/DVWA.git
+  - This downloads DVWA into /var/www/html/DVWA/
+  - Verify by listing the directory:
+      ls
+
+STEP 4: Set Permissions for DVWA Directory
+  - Grant full read/write/execute permissions to the DVWA folder:
+      sudo chmod -R 777 /var/www/html/DVWA
+  - List the contents to confirm the folder structure:
+      ls
+
+STEP 5: Configure the DVWA Database Configuration File
+  - Navigate into the DVWA config directory:
+      cd DVWA/config
+  - List files to see what's available:
+      ls
+  - Copy the sample config file to create the actual config:
+      sudo cp config.inc.php.dist config.inc.php
+  - Open the config file in nano editor:
+      sudo nano config.inc.php
+  - Inside the file, find and verify/modify these fields:
+      $_DVWA['db_server']   = '127.0.0.1';
+      $_DVWA['db_database'] = 'dvwa';
+      $_DVWA['db_user']     = 'dvwa';
+      $_DVWA['db_password'] = 'p@ssw0rd';
+  - Press Ctrl + X, then Y, then Enter to save and exit nano.
+
+STEP 6: Restart Apache and MariaDB Services
+  - Restart the services to apply changes:
+      sudo service apache2 start
+      sudo service mariadb start
+
+STEP 7: Install PHP and PHP-MySQL if Not Already Installed
+  - Run:
+      sudo apt install php php-mysql -y
+  - After installation, restart Apache:
+      sudo systemctl restart apache2
+  - Also start MySQL service:
+      sudo service mysql start
+      sudo systemctl enable mysql
+
+STEP 8: Set Up the DVWA Database via Browser
+  - Open the web browser in Kali Linux.
+  - In the address bar, type:
+      http://localhost/DVWA/setup.php
+    and press Enter.
+  - The DVWA Setup page will load.
+  - Scroll to the bottom and click the button:
+      "Create / Reset Database"
+  - Wait for the database to be created. You should see success messages.
+
+STEP 9: Access DVWA Configuration File to Check Credentials
+  - In the terminal, if you want to review or change the DB password:
+      ls
+      sudo nano config.inc.php
+  - You can see all credentials (db_user, db_password) and modify if needed.
+  - Press Ctrl + X to exit.
+
+STEP 10: Start DVWA using the dvwa-start Command (if available)
+  - Some Kali setups have a helper alias. Try:
+      dvwa-start
+  - If this command doesn't exist, ensure Apache and MariaDB are running
+    (refer to Step 2) — that is sufficient to run DVWA.
+
+STEP 11: Log in to DVWA and Perform SQL Injection
+  - Open the browser and go to:
+      http://localhost/DVWA/login.php
+  - Default credentials:
+      Username: admin
+      Password: password
+  - After logging in, go to "DVWA Security" in the left menu.
+  - Set Security Level to "Low" for practicing SQL injection easily.
+  - Click "SQL Injection" in the left menu.
+  - In the input field (User ID), try the following SQL injection payload:
+      1' OR '1'='1
+    and click "Submit".
+  - Observe that the query returns ALL user records — this is SQL Injection!
+  - Try other payloads like:
+      1' UNION SELECT user, password FROM users-- -
+    to extract usernames and hashed passwords from the database.
+
+--------------------------------------------------------
+KEY OBSERVATIONS AND SECURITY IMPLICATIONS:
+  - SQL Injection works when user input is not properly sanitized/validated.
+  - An attacker can bypass login, read/delete/modify database contents.
+  - Defenses against SQL Injection:
+      * Use Prepared Statements / Parameterized Queries.
+      * Use ORM frameworks (SQLAlchemy, Hibernate, etc.).
+      * Validate and sanitize all user inputs.
+      * Use Web Application Firewalls (WAF).
+      * Apply Principle of Least Privilege to DB accounts.
+      * Regularly audit and test application code for injection flaws.
+========================================================

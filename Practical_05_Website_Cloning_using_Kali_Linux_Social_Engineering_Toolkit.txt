@@ -1,0 +1,109 @@
+========================================================
+  M.Sc (I.T) Sem-II | Security Assessment Architecture
+  Practical No. 5
+  AIM: Creating a Clone of a Website using Kali Linux (Social Engineering Toolkit)
+========================================================
+
+ABOUT THIS PRACTICAL:
+Website cloning is a social engineering attack technique where an attacker
+creates an exact visual copy of a legitimate website to trick users into
+entering their credentials. In Kali Linux, this is done using the Social
+Engineering Toolkit (SET). This practical demonstrates the process for
+educational/security awareness purposes only.
+
+WARNING: Cloning websites without authorization is illegal. This is strictly
+for understanding attack vectors and how to defend against them.
+
+--------------------------------------------------------
+PREREQUISITES:
+  - Kali Linux installed and running.
+  - Social Engineering Toolkit (setoolkit) — pre-installed in Kali Linux.
+  - Administrative/root privileges in Kali Linux.
+  - A target URL you want to clone (use a test/demo site).
+--------------------------------------------------------
+
+STEP 1: Open the Social Engineering Toolkit (SET)
+  - Open a root terminal in Kali Linux.
+  - Type the following command and press Enter:
+      sudo setoolkit
+  - SET will launch and display its main menu with numbered options.
+  - If prompted, agree to the terms of service.
+
+STEP 2: Select "Social-Engineering Attacks" (Option 1)
+  - In the SET main menu, you will see a list of attack types.
+  - Type:
+      1
+    and press Enter.
+  - This selects "Social-Engineering Attacks" — the category for
+    phishing, credential harvesting, and cloning attacks.
+
+STEP 3: Select "Website Attack Vectors" (Option 2)
+  - A new submenu will appear.
+  - Type:
+      2
+    and press Enter.
+  - This selects "Website Attack Vectors" — the category for
+    web-based attacks including website cloning.
+
+STEP 4: Select "Credential Harvester Attack Method" (Option 3)
+  - Another submenu will appear listing website attack options.
+  - Type:
+      3
+    and press Enter.
+  - This selects "Credential Harvester Attack Method" — which is used
+    to capture credentials entered on a cloned site.
+
+STEP 5: Select "Site Cloner" (Option 2)
+  - A new menu appears with credential harvester options.
+  - Type:
+      2
+    and press Enter.
+  - This selects "Site Cloner" — the tool that copies an entire website.
+
+STEP 6: Find Your Kali Linux IP Address
+  - Open a NEW terminal window (keep SET running in the previous one).
+  - Type the following command and press Enter:
+      ifconfig
+  - Look for the "eth0" or "wlan0" interface.
+  - Note down the "inet" IP address shown (e.g., 192.168.1.15).
+    This is your attacker machine IP address.
+  - Go back to the SET terminal.
+  - When SET asks for the IP to listen on, type your Kali IP address
+    and press Enter.
+
+STEP 7: Enter the Target Website URL to Clone
+  - SET will now ask for the URL of the website you want to clone.
+  - Type the full URL of the website (e.g., http://example.com)
+    and press Enter.
+  - SET will download and replicate the site's content on your machine.
+  - SET now starts a local web server hosting the cloned website.
+
+STEP 8: Access the Cloned Website from a Browser
+  - Open the web browser in Kali Linux.
+  - In the address bar, type your Kali IP address (from Step 6):
+      http://192.168.1.15   (replace with your actual IP)
+    and press Enter.
+  - The cloned website will load in the browser — it looks identical
+    to the original.
+  - Any credentials entered on this cloned page would be captured by SET
+    and displayed in the terminal.
+
+STEP 9: Observe the Output
+  - In the SET terminal, observe the captured data as it comes in.
+  - SET logs all form submissions (usernames, passwords) made on the
+    cloned page.
+  - This demonstrates the phishing/credential-harvesting risk.
+
+--------------------------------------------------------
+KEY OBSERVATIONS AND DEFENSES:
+  - A cloned site is visually identical — users cannot easily tell the difference.
+  - Key defenses for users:
+      * Always check the URL in the browser address bar.
+      * Look for HTTPS and a valid SSL certificate (padlock icon).
+      * Use browser extensions that detect phishing sites.
+      * Enable Multi-Factor Authentication (MFA) on all accounts.
+  - Key defenses for organizations:
+      * Register similar/typo-squatted domain names.
+      * Implement DMARC, DKIM, SPF for email security.
+      * Use web monitoring services to detect unauthorized copies.
+========================================================

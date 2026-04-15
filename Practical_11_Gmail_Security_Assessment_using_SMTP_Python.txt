@@ -1,0 +1,157 @@
+========================================================
+  M.Sc (I.T) Sem-II | Security Assessment Architecture
+  Practical No. 11
+  AIM: Security Assessment of Gmail using SMTP (Sending Email via Python)
+========================================================
+
+ABOUT THIS PRACTICAL:
+SMTP (Simple Mail Transfer Protocol) is the standard protocol used to send
+emails over the internet. This practical demonstrates how to programmatically
+send an email using Python's smtplib library via Gmail's SMTP server.
+It also covers Gmail's App Password feature (required when 2FA is enabled)
+and assesses the security configurations involved in email transmission.
+
+This type of assessment helps understand:
+  - How automated/scripted emails work (used in alerts, monitoring, phishing).
+  - How Gmail's authentication mechanisms (2FA, App Passwords) protect accounts.
+  - The role of SMTP in email security and how STARTTLS encryption works.
+
+--------------------------------------------------------
+PREREQUISITES:
+  - A Gmail account with 2-Factor Authentication (2FA) enabled.
+  - Python 3 installed on your system.
+  - Internet connection.
+  - No additional libraries needed (smtplib is part of Python's standard library).
+--------------------------------------------------------
+
+STEP 1: Enable 2-Factor Authentication (2FA) on Gmail
+  - Open a browser and go to: https://myaccount.google.com
+  - Click on "Security" in the left-hand menu.
+  - Under "How you sign in to Google", find "2-Step Verification".
+  - Click on it and follow the prompts to enable 2FA if not already done.
+  - 2FA adds an extra layer of security (OTP via phone, authenticator app, etc.).
+  - IMPORTANT: App Passwords are ONLY available when 2FA is turned ON.
+
+STEP 2: Create a Gmail App Password
+  - In the same Google Account Security page (https://myaccount.google.com/security).
+  - In the search bar on the page, search for "App Passwords".
+  - Click on "App Passwords" (it may be listed under 2-Step Verification section).
+  - You may be asked to sign in again to confirm your identity.
+  - In the App Passwords page:
+      * In the "App name" text box, type any name (e.g., "Python SMTP Test").
+      * Click "Create".
+  - Google will generate a 16-character app-specific password (e.g., "qclj fcho hcpr ffbj").
+  - COPY this password immediately — it will only be shown once.
+  - This App Password allows your Python script to access Gmail without
+    needing your actual account password, and without being blocked by 2FA.
+
+STEP 3: Write the Python Email Sending Code
+  - Open your Python IDE or a text editor.
+  - Create a new file named: smtp_security_test.py
+  - Type or paste the following code (replace email and app password with your own):
+
+------ CODE START ------
+
+import smtplib
+from email.mime.text import MIMEText
+
+# Your Gmail address
+EMAIL = "your_email@gmail.com"         # Replace with your Gmail
+
+# The App Password generated in Step 2 (NOT your actual Gmail password)
+APP_PASSWORD = "your_app_password"     # Replace with your 16-character App Password
+
+def send_email():
+    # Create the email message
+    msg = MIMEText("This is a security test email.")
+    msg['Subject'] = "Security Test"
+    msg['From'] = EMAIL
+    msg['To'] = "recipient_email@gmail.com"   # Replace with the recipient's email
+    
+    try:
+        # Connect to Gmail's SMTP server on port 587
+        server = smtplib.SMTP("smtp.gmail.com", 587)
+        
+        # Upgrade the connection to secure (TLS encryption) using STARTTLS
+        server.starttls()
+        
+        # Log in using Gmail address and App Password
+        server.login(EMAIL, APP_PASSWORD)
+        
+        # Send the email
+        server.send_message(msg)
+        
+        # Close the SMTP connection
+        server.quit()
+        
+        print("Email sent successfully")
+    
+    except Exception as e:
+        print("Error:", e)
+
+if __name__ == "__main__":
+    send_email()
+
+------ CODE END ------
+
+STEP 4: Understand the Code
+  a) smtplib.SMTP("smtp.gmail.com", 587)
+     → Connects to Gmail's SMTP server.
+       Port 587 is the standard SMTP port for STARTTLS (email submission).
+       Port 465 would be used for SMTP over SSL.
+  
+  b) server.starttls()
+     → Upgrades the plain TCP connection to an encrypted TLS connection.
+       This ensures emails are sent over an encrypted channel.
+       Without this, credentials would be sent in plaintext — a major risk.
+  
+  c) server.login(EMAIL, APP_PASSWORD)
+     → Authenticates with Gmail using your email and the App Password.
+       Note: Using your actual Gmail password here would fail if 2FA is on.
+  
+  d) MIMEText("This is a security test email.")
+     → Creates a plain text email body.
+       MIME (Multipurpose Internet Mail Extensions) defines the format
+       of email messages, including attachments, HTML bodies, etc.
+  
+  e) server.send_message(msg)
+     → Sends the composed email to the recipient.
+  
+  f) server.quit()
+     → Properly closes the connection to the SMTP server.
+
+STEP 5: Run the Code and Observe the Output
+  - In CMD or terminal, navigate to the folder with smtp_security_test.py.
+  - Run:
+      python smtp_security_test.py
+  - Expected output if successful:
+      Email sent successfully
+  - Check the recipient's inbox — the email should arrive within seconds.
+  - This demonstrates that emails can be sent programmatically without
+    manually opening a browser or email client.
+
+STEP 6: Verify the Security of the Connection
+  - The script used STARTTLS (port 587) — this means:
+      * The connection starts unencrypted.
+      * Then upgrades to TLS encryption before any credentials are sent.
+  - To confirm, you can use Wireshark to capture the SMTP traffic on port 587
+    and observe that after the STARTTLS handshake, all data is encrypted.
+
+--------------------------------------------------------
+SECURITY OBSERVATIONS AND IMPLICATIONS:
+  - Using App Passwords is more secure than using your main Google password
+    in scripts — a compromised App Password can be revoked individually.
+  - SMTP without TLS (port 25) sends emails in plaintext — easily intercepted.
+  - STARTTLS (port 587) and SSL/TLS (port 465) encrypt the email in transit.
+  - Email content itself may still be stored unencrypted on servers.
+  - Attackers use SMTP scripting for:
+      * Phishing campaigns (mass fake emails).
+      * Spam campaigns.
+      * Spoofed emails (pretending to be someone else).
+  - Defense measures:
+      * Enable DMARC, DKIM, and SPF records on your domain to prevent spoofing.
+      * Never hardcode credentials in scripts — use environment variables.
+      * Rotate App Passwords regularly.
+      * Monitor Gmail account activity for unauthorized access.
+      * Use email gateways that scan for malware and phishing.
+========================================================

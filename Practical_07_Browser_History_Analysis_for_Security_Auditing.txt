@@ -1,0 +1,100 @@
+========================================================
+  M.Sc (I.T) Sem-II | Security Assessment Architecture
+  Practical No. 7
+  AIM: Analyze Visited Websites from Browser History Database and Log Them
+       for Monitoring and Security Auditing
+========================================================
+
+ABOUT THIS PRACTICAL:
+Browser history contains a record of all websites a user has visited,
+cached data, cookies, and more. In a security context, analyzing browser
+history helps in digital forensics, employee monitoring, parental controls,
+and security auditing. This practical uses a third-party application —
+Browser History Examiner — to extract and analyze browser history data.
+
+NOTE: Always obtain proper authorization before analyzing another person's
+browser history. Unauthorized access to browser data is illegal.
+
+--------------------------------------------------------
+PREREQUISITES:
+  - A Windows machine.
+  - Browser History Examiner application (trial version is sufficient).
+  - A browser (e.g., Chrome, Firefox, Edge) with some browsing history.
+  - A destination folder: D:\Keylogger\ (create it if it doesn't exist).
+--------------------------------------------------------
+
+STEP 1: Download the Browser History Examiner Application
+  - Open a web browser.
+  - Search for "Browser History Examiner download" or go to:
+      https://www.foxtonforensics.com/browser-history-examiner/
+  - Download the installer for the Windows version.
+  - Save the installer file to your Downloads folder.
+
+STEP 2: Install the Application
+  - Navigate to the Downloads folder.
+  - Double-click the installer file to begin installation.
+  - Follow the on-screen setup wizard:
+      - Accept the license agreement.
+      - Choose the installation directory (default is fine).
+      - Click "Install" and wait for the process to complete.
+  - Click "Finish" when done.
+
+STEP 3: Launch the Application and Start the Trial
+  - Double-click the Browser History Examiner shortcut on your Desktop
+    or find it in the Start Menu.
+  - When the application opens, a trial/activation dialog may appear.
+  - Click "Continue Trial" to proceed with the free trial version.
+  - The main application window will now open.
+
+STEP 4: Capture Browser History
+  - In the main interface, look for a "Capture" or "Scan" option/button.
+  - Click on it to begin scanning the browser history on the current system.
+  - The application will automatically detect installed browsers and
+    extract history, cached data, cookies, and download logs.
+  - Wait for the capture process to complete (may take a few seconds to minutes).
+
+STEP 5: Select the Browser to Analyze
+  - After the capture is complete, you will see a list of detected browsers.
+  - Select "Chrome" (or whichever browser you want to analyze).
+  - The application will display the browsing data for that browser.
+
+STEP 6: Set the Destination/Output Folder
+  - Look for an "Export" or "Save" option in the application.
+  - Set the destination folder to:
+      D:\Keylogger
+    (Create this folder on D: drive if it does not already exist.)
+  - This is where the exported history log will be saved.
+
+STEP 7: View the Captured Browser History
+  - In the application's main panel, explore the captured data:
+      * History Tab     → All visited URLs with timestamps.
+      * Cache Tab       → Cached web pages and media files.
+      * Cookies Tab     → Cookie names, values, expiry dates.
+      * Downloads Tab   → List of downloaded files and their source URLs.
+  - Browse through the tabs to see the full picture of the user's activity.
+  - You can search for specific websites or keywords using the search bar.
+
+STEP 8: Save the Summary Report as Output
+  - In the application, look for a "Save Summary" or "Export Report" button.
+  - Click it to generate a summary of all captured browser history.
+  - Save the summary to the D:\Keylogger folder.
+  - Open the saved file to verify the output — it should contain a
+    formatted log of all visited websites, timestamps, and related data.
+
+--------------------------------------------------------
+KEY OBSERVATIONS AND SECURITY IMPLICATIONS:
+  - Browser history is stored in local SQLite databases on the system.
+  - Chrome stores its history at:
+      C:\Users\<username>\AppData\Local\Google\Chrome\User Data\Default\History
+  - This data can be accessed without the browser being open.
+  - Security auditing use cases:
+      * Detecting access to unauthorized/malicious websites.
+      * Digital forensic investigations.
+      * Parental monitoring.
+      * Corporate compliance auditing.
+  - Defense measures:
+      * Use Incognito/Private browsing for sensitive sessions.
+      * Regularly clear browser history and cookies.
+      * Enable disk encryption to prevent offline extraction.
+      * Use browser extensions that block tracker cookies.
+========================================================

@@ -1,0 +1,81 @@
+========================================================
+  M.Sc (I.T) Sem-II | Security Assessment Architecture
+  Practical No. 1
+  AIM: Examining Telnet & SSH in Wireshark (Packet Analyzer)
+========================================================
+
+ABOUT THIS PRACTICAL:
+This practical demonstrates how unencrypted (Telnet) and encrypted (SSH/FTP)
+network traffic looks when captured using Wireshark — a packet analyzer tool.
+You will see how sensitive data like credentials is exposed in Telnet and
+hidden in SSH, highlighting why SSH is preferred over Telnet.
+
+--------------------------------------------------------
+PART A: EXAMINING TELNET TRAFFIC IN WIRESHARK (Windows)
+--------------------------------------------------------
+
+STEP 1: Download and Install Wireshark
+  - Go to https://www.wireshark.org and download the installer.
+  - Run the installer and follow the setup wizard to install Wireshark.
+
+STEP 2: Enable Telnet Feature on Windows
+  - Open Control Panel.
+  - Go to Programs > Programs and Features.
+  - Click on "Turn Windows features on or off".
+  - Scroll down and check "Telnet Client".
+  - Click OK and wait for the installation to complete.
+
+STEP 3: Connect to a Telnet Server via CMD
+  - Open Command Prompt (CMD).
+  - Type the following command and press Enter:
+      telnet telehack.com
+  - You will be connected to the Telnet server.
+  - Type any commands or text (this will be captured by Wireshark).
+
+STEP 4: Capture and Analyze Telnet Packets in Wireshark
+  - Open Wireshark and start capturing on your active network interface.
+  - After performing some activity on the Telnet session, stop the capture.
+  - In the Wireshark search/filter bar, type:
+      telnet
+    and press Enter.
+  - You will now see all Telnet packets.
+  - Observe that everything you typed in CMD (including credentials) is
+    visible in plain text — this is the security risk of Telnet.
+
+--------------------------------------------------------
+PART B: EXAMINING FTP/SSH TRAFFIC IN WIRESHARK (Kali Linux)
+--------------------------------------------------------
+
+STEP 1: Connect to an FTP Server in Kali Linux
+  - Open a terminal in Kali Linux.
+  - Type the following command and press Enter:
+      ftp test.rebex.net
+  - This connects to a read-only FTP test server (useful for checking
+    firewall/proxy behavior). Its main purpose is read-only access.
+
+STEP 2: Open Wireshark Simultaneously in Kali Linux
+  - Open the file manager or application menu.
+  - Search for "Wireshark" and launch it.
+  - Start capturing packets on your active network interface.
+  - Keep both the FTP terminal and Wireshark open at the same time.
+
+STEP 3: Filter for SSH Traffic (Port 22)
+  - After some activity, stop the packet capture in Wireshark.
+  - In the Wireshark filter/URL bar, type:
+      tcp.port==22
+    and press Enter.
+  - This filters packets to show only SSH traffic on port 22.
+
+STEP 4: Follow the TCP Stream
+  - Right-click on any of the filtered SSH packets.
+  - Select "Follow" > "TCP Stream".
+  - Observe the output — since SSH is encrypted, the data will appear
+    as unreadable/encrypted text (unlike Telnet which is plain text).
+  - This demonstrates that SSH secures your traffic, whereas Telnet does not.
+
+--------------------------------------------------------
+KEY OBSERVATIONS:
+  - Telnet transmits everything (including passwords) in plain text.
+  - SSH encrypts all traffic, making it unreadable to packet sniffers.
+  - Always use SSH instead of Telnet for remote connections.
+========================================================
